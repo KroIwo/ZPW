@@ -1,1 +1,80 @@
 
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Gier Komputerowych</title>
+    <script>
+        $(function(){
+            $("a").eq(1).addClass("another_link");
+            $("a").eq(2).removeClass("link");
+            $("#przycisk").click(function(){
+                $("p").removeClass("klasa1 klasa2");
+                alert("Usunięto wszystkie klasy z paragrafu.");
+            });
+        });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        ul {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+        li:last-child {
+            border-bottom: none;
+        }
+        li:hover {
+            color: #007bff;
+            font-weight: bold;
+        }
+        .link{
+            color: grey;
+            text-decoration: none;
+        }
+        .another_link{
+            background-color: black;
+        }    
+        .completely_different_link{
+            background-color: yellow;
+        }
+        .klasa1{
+            color: red;
+        }
+        .klasa2{
+            font-size: 150%;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista Gier Komputerowych</h1>
+ 
+    <ul>
+        <li><a href="https://jtoh.fandom.com/wiki/Ring_1"></a>The Witcher 3: Wild Hunt</li>
+        <li><a href="https://jtoh.fandom.com/wiki/Ring_2"></a>Cyberpunk 2077</li>
+        <li><a href="https://jtoh.fandom.com/wiki/Ring_3"></a>Elden Ring</li>
+        <li><a href="https://jtoh.fandom.com/wiki/Ring_4"></a>Baldur's Gate 3</li>
+
+        <p class="klasa1 klasa2"></p>
+</body>
+</html>
