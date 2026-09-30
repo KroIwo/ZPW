@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=" crossorigin="anonymous"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Gier Komputerowych</title>
+    <script>
+        $(document).on("keypress keyup keydown", function(event) {
+            $("#eventType").text(event.type);
+        });
+
+        $(document).on("mousemove", function(event) {
+            $("#PageX").text(event.pageX);
+            $("#PageY").text(event.pageY);
+        });
+
+        Math.floor((Math.random() * 500) + 1);
+
+        let positionX = 0;
+        let positionY = 0;
+        $(document).on("keypress", function(event) {
+            if(event.key === "d") {
+                positionX += 10;
+                $("#kwadrat").css("margin-left", positionX + "px");
+            }
+            if(event.key === "a") {
+                positionX -= 10;
+                $("#kwadrat").css("margin-left", positionX + "px");
+            }
+            if(event.key === "w") {
+                positionY -= 10;
+                $("#kwadrat").css("margin-top", positionY + "px");
+            }
+            if(event.key === "s") {
+                positionY += 10;
+                $("#kwadrat").css("margin-top", positionY + "px");
+            }
+
+            
+            $("#jablko").css({
+                "margin-left": Math.floor((Math.random() * 500) + 1),
+                "margin-top": Math.floor((Math.random() * 500) + 1)
+            });
+        });
+    </script>
+    <style>
+        #kwadrat {
+            width: 200px;
+            height: 200px;
+            background-color: red;
+            position: absolute;
+        }
+        #jablko {
+            width: 50px;
+            height: 50px;
+            background-color: green;
+            position: absolute;
+        }
+    </style>
+</head>
+<body>
+    <!-- <input type="text" id="pole">
+
+    <p>
+        Typ zdarzenia:
+        <span id="eventType"></span>
+    </p>
+    <p>
+        Pozycja myszy:
+        X = <span id="PageX"></span>
+        Y = <span id="PageY"></span> -->
+    <div id="kwadrat"></div>
+    <div id="jablko"></div>
+    </p>
+</body>
+</html>
