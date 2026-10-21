@@ -1,0 +1,57 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Zdarzenia w jQuery</title>
+        <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
+         crossorigin="anonymous">
+        </script>
+        <script>
+            $(function(){
+                $("#newsletter").change(function(){
+                    if($(this).is(":checked")){
+                        $("#stan").text("Zapisano do newslettera");
+                    } else {
+                        $("#stan").text("Wypisano z newslettera");
+                    }
+                });
+
+
+                $("#akcept").change(function(){
+                    if($(this).is(":checked")){
+                        $("#submit").prop("disabled", false);
+                    } else {
+                        $("#submit").prop("disabled", true);
+                    }
+                });
+                $("tekst").on("input", function(){
+                    $("#podglad").text($(this).val());
+                });
+                $("textarea").on("input", function(){
+                    let pozostalo = 100 - $(this).val().length;
+                    $("#pozostalo").text(pozostalo);
+                    if(pozostalo < 10){
+                        $(this).css("background-color", "red");
+                    }
+                });
+            });
+
+        </script>
+        <style>
+
+        </style>
+    </head>
+    <body>
+        <input type="checkbox" id="newsletter"> Chcę newsletter
+        <p id="stan"></p>
+        <hr>
+        <input type="checkbox" id="akcept"> Akceptuję regulamin
+        <button id="submit" disabled>Zarejestruj</button>
+        <hr>
+        <input type="text" id="tekst">
+        <p>Podgląd: <span id="podglad"></span></p>
+        <textarea maxlength="100"></textarea>
+        <p>Pozostało znaków: <span id="pozostalo">100</span></p>
+
+
+    </body>
+</html>
