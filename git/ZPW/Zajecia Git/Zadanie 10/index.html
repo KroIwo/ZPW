@@ -1,0 +1,76 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Zdarzenia w jQuery</title>
+        <script src="https://code.jquery.com/jquery-4.0.0.min.js" integrity="sha256-OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao="
+         crossorigin="anonymous">
+        </script>
+        <script>
+            $(function(){
+                $("#sprawdz").click(function(){
+                    let imie = $("#imie").val().trim();
+                    if(imie === ""){
+                        $("#blad").text("Pole jest wymagane.");
+                    } else {
+                        $("#blad").text("Twoje imie to: " + imie);
+                    }
+                });
+                $("#wyslij").click(function(event){
+                    event.preventDefault();
+                    let nazwisko = $("#nazwisko").val().trim();
+                    if(nazwisko === ""){
+                        $("#blad2").text("Pole jest wymagane.");
+                        $("#blad2").css("color", "red");
+                    } else {
+                        $("#blad2").text("Twoje nazwisko to: " + nazwisko);
+                        $("#blad2").css("color", "green");
+                    }
+                });
+                $("#sprawdzWiek").click(function(event){
+                    event.preventDefault();
+                    let wiek = $("#wiek").val().trim();
+                    if(wiek === ""){
+                        $("#blad3").text("Pole jest wymagane.");
+                    } else if(isNaN(wiek) || wiek < 0) {
+                        $("#blad3").text("Wiek musi być liczbą.");
+                    } else {
+                        $("#blad3").text("Twój wiek to: " + wiek);
+                    }
+                });
+                $("#sprawdzOcena").click(function(event){
+                    event.preventDefault();
+                    let ocena = $("#ocena").val().trim();
+                    if(ocena === ""){
+                        $("#blad4").text("Pole jest wymagane.");
+                    } else if(isNaN(ocena) || ocena < 1 || ocena > 6) {
+                        $("#blad4").text("Ocena musi być z zakresu 1-6.");
+                    } else {
+                        $("#blad4").text("Zapisano ocenę: " + ocena);
+                    }
+                });
+            });
+        </script>
+        <style>
+
+        </style>
+    </head>
+    <body>
+        <input type="text" id="imie">
+        <button id="sprawdz">Sprawdź</button>
+        <p id="blad"></p>
+        <hr>
+        <form id="formularz">
+            <input type="text" id="nazwisko">
+            <button id="wyslij">Wyślij</button>
+            <p id="blad2"></p>
+        </form>
+        <hr>
+        <input type="text" id="wiek">
+        <button id="sprawdzWiek">Wyślij</button>
+        <p id="blad3"></p>
+        <hr>
+        <input type="text" id="ocena">
+        <button id="sprawdzOcena">Zapisz</button>
+        <p id="blad4"></p>
+    </body>
+</html>
